@@ -79,7 +79,8 @@
   .enemies video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:4px;background:#000}
   .enemies figcaption{padding-top:16px}
   .feature h4{font-size:1.25rem;font-stretch:110%;margin:0 0 .35em;color:var(--accent)}
-  .feature-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+  .feature-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,4vw,56px)}
+  .feature-body p{margin:0}
   .feature ul{padding-left:1.1em;margin:0}
   .feature li{margin:.35em 0}
   .feature li::marker{color:var(--accent)}
@@ -153,10 +154,10 @@
           <span class="status live"><span lang="en">In development</span><span lang="es">En desarrollo</span></span>
           <h3><span lang="en">First-person horror game</span><span lang="es">Juego de terror en primera persona</span></h3>
           <p class="feature-intro">
-            <span lang="en">A solo project in Unreal Engine 5.8, written in C++ with Blueprint children. You explore dark interiors with a flashlight while three enemies hunt you, each in its own way, so surviving means reading the space and choosing how to move through it instead of just running.</span>
-            <span lang="es">Un proyecto en solitario en Unreal Engine 5.8, escrito en C++ con hijos en Blueprint. Exploras interiores a oscuras con una linterna mientras tres enemigos te cazan, cada uno a su manera, así que sobrevivir depende de leer el escenario y decidir cómo moverte por él en vez de solo correr.</span>
+            <span lang="en">A solo project in Unreal Engine 5.8, with the gameplay written in C++ and Blueprint children on top. You explore dark interiors with a flashlight that runs on batteries, collect keys and mission items, hide, and keep moving while three very different enemies hunt you. It has a retro PSX look that can be switched on and off from the settings.</span>
+            <span lang="es">Un proyecto en solitario en Unreal Engine 5.8, con el gameplay escrito en C++ y hijos en Blueprint por encima. Exploras interiores a oscuras con una linterna que gasta pilas, recoges llaves y objetos de misión, te escondes y sigues avanzando mientras tres enemigos muy distintos te cazan. Tiene un aspecto retro estilo PSX que se puede activar y desactivar desde los ajustes.</span>
           </p>
-          <p class="stack">Unreal Engine 5.8 · C++ · Blueprints · Data Assets · Perforce</p>
+          <p class="stack">Unreal Engine 5.8 · C++ · Blueprints · StateTree · AI Perception · Data Assets · Gameplay Tags · MVVM · Perforce</p>
         </header>
 
         <div class="enemies">
@@ -165,7 +166,7 @@
               aria-label="Gameplay: the Angel appears in a doorway of a dark cabin, lit by the player's flashlight"></video>
             <figcaption>
               <h4><span lang="en">The Angel</span><span lang="es">El Ángel</span></h4>
-              <p><span lang="en">A pursuer that never stops coming for you. It turns the cabin into a chase: every doorway you light with the flashlight might be where it shows up.</span><span lang="es">Un perseguidor que nunca deja de ir a por ti. Convierte la cabaña en una persecución: cualquier puerta que iluminas con la linterna puede ser donde aparezca.</span></p>
+              <p><span lang="en">It only moves while you're not looking at it. Every frame it checks whether it's inside the camera's view cone, within range and in clear line of sight. Each time you look away it counts, and after enough counts it teleports to a NavMesh point near you that you can't see. As the mission progresses it walks faster, needs fewer looks away to teleport and reappears closer.</span><span lang="es">Solo se mueve mientras no lo miras. En cada frame comprueba si está dentro del cono de visión de la cámara, a distancia y con línea de visión despejada. Cada vez que apartas la vista cuenta, y tras suficientes veces se teletransporta a un punto del NavMesh cerca de ti que no puedes ver. A medida que avanza la misión camina más rápido, necesita menos despistes para teletransportarse y reaparece más cerca.</span></p>
             </figcaption>
           </figure>
           <figure>
@@ -173,23 +174,35 @@
               aria-label="Gameplay: the player throws a bottle in a basement to distract the Listener"></video>
             <figcaption>
               <h4><span lang="en">The Listener</span><span lang="es">El Oyente</span></h4>
-              <p><span lang="en">It hunts by sound, so noise is both the danger and the tool: the player can throw objects like this bottle to make noise somewhere else and pull it away.</span><span lang="es">Caza por el sonido, así que el ruido es a la vez el peligro y la herramienta: el jugador puede lanzar objetos como esta botella para hacer ruido en otro sitio y alejarlo.</span></p>
+              <p><span lang="en">Blind, so it hunts only by sound through AI Perception hearing. A StateTree moves it between passive patrol, warned (it goes to investigate the last noise) and aggressive (it chases you). Your own noise is the danger, but you can also throw objects like this bottle to make noise somewhere else and pull it away.</span><span lang="es">Es ciego, así que caza solo por el sonido mediante la percepción de oído de AI Perception. Un StateTree lo pasa de patrulla pasiva a alerta (va a investigar el último ruido) y a agresivo (te persigue). Tu propio ruido es el peligro, pero también puedes lanzar objetos como esta botella para hacer ruido en otro sitio y alejarlo.</span></p>
             </figcaption>
           </figure>
         </div>
 
         <div class="feature-body">
           <div>
-            <h4><span lang="en">The Train</span><span lang="es">El Tren</span></h4>
-            <p><span lang="en">The third enemy is a hazard rather than a hunter: it crosses the map along randomised routes and kills on contact, so the same corridor is never safe twice.</span><span lang="es">El tercer enemigo es más un peligro que un cazador: cruza el mapa por rutas aleatorias y mata al contacto, así que el mismo pasillo nunca es seguro dos veces.</span></p>
+            <h4><span lang="en">The Train and other hazards</span><span lang="es">El Tren y otros peligros</span></h4>
+            <p><span lang="en">The third enemy is a hazard rather than a hunter: it crosses the map along randomised routes and kills on contact, so the same corridor is never safe twice. Timed spike platforms add another layer of danger.</span><span lang="es">El tercer enemigo es más un peligro que un cazador: cruza el mapa por rutas aleatorias y mata al contacto, así que el mismo pasillo nunca es seguro dos veces. Las plataformas de pinchos temporizadas añaden otro tipo de peligro.</span></p>
           </div>
           <div>
-            <h4><span lang="en">How it's built</span><span lang="es">Cómo está hecho</span></h4>
-            <ul>
-              <li><span lang="en">Gameplay code written in C++, with Blueprint children for tuning and content.</span><span lang="es">Código de gameplay en C++, con hijos en Blueprint para ajustes y contenido.</span></li>
-              <li><span lang="en">Refactoring all three enemies into one <code>EnemyBase</code> class driven by shared Data Assets, so things like audio are tuned from a single place.</span><span lang="es">Refactorizando los tres enemigos a una clase <code>EnemyBase</code> con Data Assets compartidos, para ajustar cosas como el audio desde un único sitio.</span></li>
-              <li><span lang="en">Version control with Perforce on a self-hosted server.</span><span lang="es">Control de versiones con Perforce en un servidor propio.</span></li>
-            </ul>
+            <h4><span lang="en">Enemy architecture</span><span lang="es">Arquitectura de enemigos</span></h4>
+            <p><span lang="en">Every enemy inherits from an abstract <code>EnemyBase</code> character that handles damage, attack range, speeds and voice. Tuning lives in read-only Data Assets shared by each enemy type, and voices are chosen by Gameplay Tag (idle, warned, aggressive) through a reusable voice component.</span><span lang="es">Todos los enemigos heredan de un personaje abstracto <code>EnemyBase</code> que gestiona daño, rango de ataque, velocidades y voz. Los ajustes están en Data Assets de solo lectura compartidos por cada tipo de enemigo, y las voces se eligen por Gameplay Tag (reposo, alerta, agresivo) con un componente de voz reutilizable.</span></p>
+          </div>
+          <div>
+            <h4><span lang="en">Player systems</span><span lang="es">Sistemas del jugador</span></h4>
+            <p><span lang="en">Built as separate components: flashlight with battery drain, health, interaction, hiding spots and a grabber to pick up and throw objects. Around them: keys and locked doors that update the NavMesh when opened, a fuse box, notes, healing kits and battery packs, with a HUD driven by an MVVM view model.</span><span lang="es">Hechos como componentes separados: linterna con consumo de batería, vida, interacción, escondites y un grabber para coger y lanzar objetos. Alrededor: llaves y puertas cerradas que actualizan el NavMesh al abrirse, una caja de fusibles, notas, botiquines y pilas, con un HUD que funciona con un view model MVVM.</span></p>
+          </div>
+          <div>
+            <h4><span lang="en">Save system and checkpoints</span><span lang="es">Guardado y checkpoints</span></h4>
+            <p><span lang="en">A save subsystem in the GameInstance stores health, battery, keys, collected items and every object picked up, opened or thrown, by per-level ID. Checkpoints write to disk, and dying always goes back to the last saved state, never to half-collected progress. I test it against my own QA checklist before every build I share.</span><span lang="es">Un subsistema de guardado en el GameInstance almacena vida, batería, llaves, objetos recogidos y cada objeto cogido, abierto o lanzado, con un ID por nivel. Los checkpoints escriben a disco, y al morir siempre vuelves al último estado guardado, nunca a un progreso a medias. Lo pruebo con mi propia checklist de QA antes de cada build que comparto.</span></p>
+          </div>
+          <div>
+            <h4><span lang="en">PSX look</span><span lang="es">Aspecto PSX</span></h4>
+            <p><span lang="en">A world subsystem switches the retro look at runtime: it spawns its own post-process volume, adjusts anti-aliasing and fog, and exposes pixel size and exposure as sliders. The choice is saved in the user settings and the defaults live in Project Settings.</span><span lang="es">Un world subsystem cambia el aspecto retro en tiempo de ejecución: crea su propio volumen de postproceso, ajusta el antialiasing y la niebla, y expone el tamaño de píxel y la exposición como sliders. La elección se guarda en los ajustes del usuario y los valores por defecto están en Project Settings.</span></p>
+          </div>
+          <div>
+            <h4><span lang="en">Workflow</span><span lang="es">Forma de trabajar</span></h4>
+            <p><span lang="en">Version control with Perforce on a self-hosted server set up with my mentor, JetBrains Rider as IDE, and gameplay code kept in C++ with Blueprints for content and tuning.</span><span lang="es">Control de versiones con Perforce en un servidor propio configurado con mi mentor, JetBrains Rider como IDE, y el código de gameplay en C++ con Blueprints para contenido y ajustes.</span></p>
           </div>
         </div>
       </article>
