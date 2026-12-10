@@ -58,7 +58,12 @@
   .btn.ghost{border:1px solid var(--steel);color:var(--bone)}
   .btn.ghost:hover{border-color:var(--sodium);color:var(--sodium)}
 
-  section{padding:clamp(64px,10vw,120px) 0}
+  section{padding:clamp(64px,10vw,120px) 0;background:var(--bg,var(--slate))}
+  #projects{--accent:#E8A33D;--bg:#1C232C}
+  #skills{--accent:#63B8AB;--bg:#14302E}
+  #experience{--accent:#8AAEE0;--bg:#182540}
+  #log{--accent:#E8A33D;--bg:#1C232C}
+  section > .wrap > h2::before{content:"";display:block;width:48px;height:4px;background:var(--accent,var(--sodium));margin-bottom:.6em;border-radius:2px}
   section > .wrap > h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.4em}
   .lede{color:var(--steel);max-width:var(--measure);margin-bottom:3rem}
 
@@ -72,15 +77,15 @@
   .project h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35em}
   .status{display:inline-block;font-size:.82rem;color:var(--slate);background:var(--steel);
     padding:2px 9px;border-radius:2px;margin-bottom:1rem;font-weight:600}
-  .status.live{background:var(--sodium)}
+  .status.live{background:var(--accent)}
   .project ul{padding-left:1.1em;margin:0 0 1.2em}
   .project li{margin:.3em 0}
-  .project li::marker{color:var(--sodium)}
+  .project li::marker{color:var(--accent)}
   .stack{color:var(--steel);font-size:.92rem}
 
   /* skills: a plain two-column list, not cards */
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 56px;max-width:960px}
-  .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--sodium)}
+  .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--accent)}
   .skills p{color:var(--bone);margin:0}
 
   /* progress log: a real timeline */
@@ -88,12 +93,21 @@
   .log li{position:relative;padding:0 0 28px 28px}
   .log li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;
     background:var(--slate);border:2px solid var(--steel)}
-  .log li:first-child::before{background:var(--sodium);border-color:var(--sodium)}
+  .log li:first-child::before{background:var(--accent);border-color:var(--accent)}
   .log time{display:block;color:var(--steel);font-size:.9rem}
 
-  .jobs{display:grid;gap:40px;max-width:var(--measure)}
-  .jobs h3{font-size:1.3rem;font-stretch:110%;margin-bottom:.2em}
-  .jobs .when{color:var(--steel);font-size:.95rem;margin-bottom:.6em}
+  .cv-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding:32px 0;border-top:1px solid #2E3A4E;max-width:960px}
+  .cv-group > h3{font-size:1rem;font-stretch:110%;color:var(--accent);margin:0;padding-top:.25em}
+  .entry + .entry{margin-top:36px}
+  .entry h4{font-size:1.25rem;font-stretch:110%;margin:0 0 .15em;line-height:1.25}
+  .entry .when{color:var(--steel);font-size:.95rem;margin-bottom:.8em}
+  .entry ul{padding-left:1.1em;margin:0 0 1em}
+  .entry li{margin:.3em 0}
+  .entry li::marker{color:var(--accent)}
+  .entry h5{font-size:.95rem;font-weight:600;color:var(--bone);margin:1.2em 0 .4em}
+  .medals{list-style:none;padding:0!important;display:grid;gap:8px}
+  .medals li{padding:8px 12px;border-left:3px solid var(--accent);background:rgba(138,174,224,.07)}
+  @media (max-width:760px){.cv-group{grid-template-columns:1fr;gap:16px}}
   .contact{background:var(--slate-2)}
   .contact p{max-width:var(--measure)}
   .contact .big{font-size:clamp(1.4rem,3.6vw,2.4rem);font-stretch:115%;font-weight:600;margin:.6em 0 1em;word-break:break-word}
@@ -224,22 +238,52 @@
   <section id="experience">
     <div class="wrap">
       <h2><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
-      <div class="jobs">
-        <article>
-          <h3><span lang="en">Airman, Spanish Air and Space Force</span><span lang="es">Soldado, Ejército del Aire y del Espacio</span></h3>
-          <p class="when"><span lang="en">15th Wing (Ala 15), Zaragoza. May 2023 to May 2026</span><span lang="es">Ala 15, Zaragoza. Mayo 2023 a mayo 2026</span></p>
-          <p><span lang="en">Aircrew flight equipment technician for fighter pilots: maintenance, custody and repair of their flight gear, and alert shifts with every piece of equipment inspected and ready. Four-month deployment to Lithuania with the NATO Baltic Air Policing mission (2025–2026).</span><span lang="es">Equipo de Personal de Vuelo: mantenimiento, custodia y reparación del equipo de los pilotos de caza, y turnos de alarma con todo el equipo revisado y listo. Despliegue de cuatro meses en Lituania con la misión OTAN de Policía Aérea del Báltico (2025–2026).</span></p>
-          <p class="when"><span lang="en">NATO Baltic Air Policing Mission Medal, NATO Non-Article 5 Medal, Badge of Merit for Peacekeeping Operations.</span><span lang="es">NATO Baltic Air Policing Mission Medal, NATO Non-Article 5 Medal y Badge of Merit for Peacekeeping Operations.</span></p>
+
+      <div class="cv-group">
+        <h3><span lang="en">Work</span><span lang="es">Trabajo</span></h3>
+        <div>
+          <article class="entry">
+            <h4><span lang="en">Airman, Spanish Air and Space Force</span><span lang="es">Soldado, Ejército del Aire y del Espacio</span></h4>
+            <p class="when"><span lang="en">15th Wing (Ala 15), Zaragoza · May 2023 – May 2026</span><span lang="es">Ala 15, Zaragoza · Mayo 2023 – mayo 2026</span></p>
+            <ul>
+              <li><span lang="en">Aircrew flight equipment technician for fighter pilots: maintenance, custody and repair of their flight gear.</span><span lang="es">Equipo de Personal de Vuelo: mantenimiento, custodia y reparación del equipo de vuelo de los pilotos de caza.</span></li>
+              <li><span lang="en">Sourced parts and materials to fix issues reported by aircrew, and proposed improvements to speed up operational response.</span><span lang="es">Búsqueda del material necesario para resolver incidencias del equipo y propuesta de mejoras para agilizar la respuesta en operaciones.</span></li>
+              <li><span lang="en">Alert shifts, keeping every piece of equipment inspected and ready.</span><span lang="es">Turnos de alarma, con todo el equipo revisado y listo.</span></li>
+              <li><span lang="en">Four-month deployment to Lithuania with the NATO Baltic Air Policing mission (2025–2026).</span><span lang="es">Despliegue de cuatro meses en Lituania con la misión OTAN de Policía Aérea del Báltico (2025–2026).</span></li>
+            </ul>
+            <h5><span lang="en">Decorations</span><span lang="es">Condecoraciones</span></h5>
+            <ul class="medals">
+              <li>NATO Baltic Air Policing Mission Medal</li>
+              <li>NATO Non-Article 5 Medal</li>
+              <li>Badge of Merit for Peacekeeping Operations</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h4><span lang="en">Computer repair technician</span><span lang="es">Técnico de reparación de equipos</span></h4>
+            <p class="when"><span lang="en">Family-owned IT store, Almería · Summers and holidays</span><span lang="es">Tienda de informática familiar, Almería · Veranos y festivos</span></p>
+            <ul>
+              <li><span lang="en">Diagnosed and repaired desktop PCs and laptops, dealing directly with customers.</span><span lang="es">Diagnóstico y reparación de ordenadores de sobremesa y portátiles, con atención directa al cliente.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <h3><span lang="en">Education</span><span lang="es">Formación</span></h3>
+        <article class="entry">
+          <h4><span lang="en">BSc in Economics</span><span lang="es">Grado en Economía</span></h4>
+          <p class="when"><span lang="en">University of Almería · 2020</span><span lang="es">Universidad de Almería · 2020</span></p>
+          <p><span lang="en">Final thesis: statistical analysis of the relationship between macroeconomic indicators and homicide and suicide rates in European countries (2015–2017), using official European statistics.</span><span lang="es">Trabajo Fin de Grado: análisis estadístico de la relación entre indicadores macroeconómicos y las tasas de homicidio y suicidio en países europeos (2015–2017), a partir de estadísticas oficiales europeas.</span></p>
         </article>
-        <article>
-          <h3><span lang="en">Computer repair technician</span><span lang="es">Técnico de reparación de equipos</span></h3>
-          <p class="when"><span lang="en">Family-owned IT store, Almería. Summers and holidays</span><span lang="es">Tienda de informática familiar, Almería. Veranos y festivos</span></p>
-          <p><span lang="en">Diagnosed and repaired desktop PCs and laptops, dealing directly with customers.</span><span lang="es">Diagnóstico y reparación de ordenadores de sobremesa y portátiles, con atención directa al cliente.</span></p>
-        </article>
-        <article>
-          <h3><span lang="en">BSc in Economics</span><span lang="es">Grado en Economía</span></h3>
-          <p class="when"><span lang="en">University of Almería. 2020</span><span lang="es">Universidad de Almería. 2020</span></p>
-          <p><span lang="en">Spanish native, fluent English (Cambridge Business English B2).</span><span lang="es">Español nativo e inglés fluido (Cambridge Business English B2).</span></p>
+      </div>
+
+      <div class="cv-group">
+        <h3><span lang="en">Languages</span><span lang="es">Idiomas</span></h3>
+        <article class="entry">
+          <ul>
+            <li><span lang="en"><strong>Spanish:</strong> native</span><span lang="es"><strong>Español:</strong> nativo</span></li>
+            <li><span lang="en"><strong>English:</strong> fluent conversational · Cambridge Business English B2 · weekly classes</span><span lang="es"><strong>Inglés:</strong> conversación fluida · Cambridge Business English B2 · clases semanales</span></li>
+          </ul>
         </article>
       </div>
     </div>
