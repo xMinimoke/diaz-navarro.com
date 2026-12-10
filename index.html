@@ -90,18 +90,23 @@
   .facts li::before{content:"";position:absolute;left:0;top:1.15em;width:8px;height:8px;background:var(--accent);border-radius:2px}
   @media (max-width:860px){.enemy{grid-template-columns:1fr}}
   .built-title{font-size:1.15rem;font-stretch:110%;margin:0 0 16px}
-  .built{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    border-top:1px solid #36414E;border-left:1px solid #36414E}
-  .built li{padding:18px 20px;border-right:1px solid #36414E;border-bottom:1px solid #36414E;color:var(--steel);font-size:.95rem;line-height:1.45}
-  .built li:last-child:nth-child(3n+2){grid-column:span 2}
-  .built strong{display:block;color:var(--bone);font-size:1.02rem;margin-bottom:4px}
-
+  .built{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .built li{grid-column:span 2;position:relative;background:var(--slate-2);border-radius:6px;padding:22px 22px 24px;
+    color:var(--steel);font-size:.95rem;line-height:1.45;overflow:hidden}
+  .built li.big{grid-column:span 3;padding:28px 28px 30px;font-size:1rem}
+  .built li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
+  .built .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;margin-bottom:14px;
+    background:rgba(232,163,61,.12);color:var(--accent)}
+  .built li.big .ico{width:50px;height:50px}
+  .built svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .built strong{display:block;color:var(--bone);font-size:1.08rem;font-stretch:108%;margin-bottom:4px}
+  .built li.big strong{font-size:1.25rem}
   @media (max-width:860px){
     .feature-head{grid-template-columns:1fr}
     .chips{justify-content:flex-start}
     .built{grid-template-columns:1fr 1fr}
+    .built li,.built li.big{grid-column:auto}
   }
-  @media (max-width:860px){.built li:last-child:nth-child(3n+2){grid-column:auto}}
   @media (max-width:520px){.built{grid-template-columns:1fr}}
 
   /* skills: a plain two-column list, not cards */
@@ -180,9 +185,10 @@
           </ul>
         </header>
 
-        <div class="tabs" role="tablist" aria-label="Enemies">
+        <div class="tabs" role="tablist" aria-label="Gameplay">
           <button role="tab" id="tab-angel" aria-controls="panel-angel" aria-selected="true"><span lang="en">The Angel</span><span lang="es">El Ángel</span></button>
           <button role="tab" id="tab-listener" aria-controls="panel-listener" aria-selected="false" tabindex="-1"><span lang="en">The Listener</span><span lang="es">El Oyente</span></button>
+          <button role="tab" id="tab-hiding" aria-controls="panel-hiding" aria-selected="false" tabindex="-1"><span lang="en">Hiding</span><span lang="es">Escondites</span></button>
         </div>
 
         <div class="enemy" role="tabpanel" id="panel-angel" aria-labelledby="tab-angel">
@@ -211,13 +217,46 @@
           </div>
         </div>
 
+        <div class="enemy" role="tabpanel" id="panel-hiding" aria-labelledby="tab-hiding" hidden>
+          <video src="media/horror-hiding.mp4" poster="media/horror-hiding.jpg" muted loop playsinline preload="none"
+            aria-label="Gameplay: the player picks up a fuse and a key, then hides while the Listener walks past"></video>
+          <div class="enemy-info">
+            <p class="enemy-lede"><span lang="en">Hide and let it walk past.</span><span lang="es">Escóndete y deja que pase de largo.</span></p>
+            <ul class="facts">
+              <li><span lang="en">Interaction system with on-screen prompts</span><span lang="es">Sistema de interacción con indicaciones en pantalla</span></li>
+              <li><span lang="en">Collect fuses and keys to open the way</span><span lang="es">Recoge fusibles y llaves para abrirte paso</span></li>
+              <li><span lang="en">While hidden, enemies can't detect you</span><span lang="es">Mientras estás escondido, los enemigos no te detectan</span></li>
+            </ul>
+          </div>
+        </div>
+
         <h4 class="built-title"><span lang="en">What I built</span><span lang="es">Qué he programado</span></h4>
         <ul class="built">
-          <li><strong><span lang="en">Enemy AI</span><span lang="es">IA de enemigos</span></strong><span lang="en">View-cone checks, NavMesh teleport, hearing + StateTree</span><span lang="es">Cono de visión, teletransporte por NavMesh, oído + StateTree</span></li>
-          <li><strong><span lang="en">Data-driven enemies</span><span lang="es">Enemigos por datos</span></strong><span lang="en">Abstract C++ base, Data Assets, voices by Gameplay Tag</span><span lang="es">Base abstracta en C++, Data Assets, voces por Gameplay Tag</span></li>
-          <li><strong><span lang="en">Difficulty scaling</span><span lang="es">Dificultad progresiva</span></strong><span lang="en">Enemies get faster and closer as the mission advances</span><span lang="es">Los enemigos se vuelven más rápidos y cercanos según avanza la misión</span></li>
-          <li><strong><span lang="en">Save system</span><span lang="es">Sistema de guardado</span></strong><span lang="en">Checkpoints and per-level object state, tested with a QA checklist</span><span lang="es">Checkpoints y estado de objetos por nivel, probado con checklist de QA</span></li>
-          <li><strong><span lang="en">Player toolkit</span><span lang="es">Mecánicas del jugador</span></strong><span lang="en">Flashlight battery, hiding, throwing, keys and doors</span><span lang="es">Batería de linterna, escondites, lanzar objetos, llaves y puertas</span></li>
+          <li class="big">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <strong><span lang="en">Enemy AI</span><span lang="es">IA de enemigos</span></strong>
+            <span lang="en">View-cone checks, NavMesh teleport, hearing and StateTree</span><span lang="es">Cono de visión, teletransporte por NavMesh, oído y StateTree</span>
+          </li>
+          <li class="big">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 12.5 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span>
+            <strong><span lang="en">Data-driven enemies</span><span lang="es">Enemigos por datos</span></strong>
+            <span lang="en">Abstract C++ base, Data Assets, voices by Gameplay Tag</span><span lang="es">Base abstracta en C++, Data Assets, voces por Gameplay Tag</span>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/></svg></span>
+            <strong><span lang="en">Difficulty scaling</span><span lang="es">Dificultad progresiva</span></strong>
+            <span lang="en">Enemies get faster and closer as the mission advances</span><span lang="es">Los enemigos se vuelven más rápidos y cercanos según avanza la misión</span>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span>
+            <strong><span lang="en">Save system</span><span lang="es">Sistema de guardado</span></strong>
+            <span lang="en">Checkpoints and per-level object state, tested with a QA checklist</span><span lang="es">Checkpoints y estado de objetos por nivel, probado con checklist de QA</span>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-2 7H9L7 3z"/><path d="M9 10h6v11H9z"/><path d="M12 14v2"/></svg></span>
+            <strong><span lang="en">Player toolkit</span><span lang="es">Mecánicas del jugador</span></strong>
+            <span lang="en">Flashlight battery, hiding, throwing, keys and doors</span><span lang="es">Batería de linterna, escondites, lanzar objetos, llaves y puertas</span>
+          </li>
         </ul>
       </article>
     </div>
