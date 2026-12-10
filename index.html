@@ -66,22 +66,24 @@
   section > .wrap > h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.4em}
   .lede{color:var(--steel);max-width:var(--measure);margin-bottom:3rem}
 
-  /* projects */
-  .project{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
-    align-items:start;padding:40px 0;border-top:1px solid #36414E}
-  .media{aspect-ratio:16/9;background:var(--slate-2);border-radius:4px;overflow:hidden;
-    display:grid;place-items:center;color:var(--steel);font-size:.9rem;text-align:center;padding:16px}
-  .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
-  .media.planned{background:repeating-linear-gradient(135deg,var(--slate-2) 0 14px,#212933 14px 28px)}
-  .project h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35em}
-  .status{display:inline-block;font-size:.82rem;color:var(--slate);background:var(--steel);
-    padding:2px 9px;border-radius:2px;margin-bottom:1rem;font-weight:600}
+  /* featured project */
+  .status{display:inline-block;font-size:.82rem;color:var(--slate);background:var(--steel);padding:2px 9px;border-radius:2px;margin-bottom:1rem;font-weight:600}
   .status.live{background:var(--accent)}
-  .project ul{padding-left:1.1em;margin:0 0 1.2em}
-  .project li{margin:.3em 0}
-  .project li::marker{color:var(--accent)}
   .stack{color:var(--steel);font-size:.92rem}
-
+  .feature{border-top:1px solid #36414E;padding-top:40px}
+  .feature-head{max-width:var(--measure);margin-bottom:40px}
+  .feature-head h3{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:.4em}
+  .feature-intro{font-size:1.15rem}
+  .enemies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin:0 0 48px}
+  .enemies figure{margin:0}
+  .enemies video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:4px;background:#000}
+  .enemies figcaption{padding-top:16px}
+  .feature h4{font-size:1.25rem;font-stretch:110%;margin:0 0 .35em;color:var(--accent)}
+  .feature-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+  .feature ul{padding-left:1.1em;margin:0}
+  .feature li{margin:.35em 0}
+  .feature li::marker{color:var(--accent)}
+  @media (max-width:760px){.enemies,.feature-body{grid-template-columns:1fr}}
   /* skills: a plain two-column list, not cards */
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 56px;max-width:960px}
   .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--accent)}
@@ -108,7 +110,6 @@
   footer{padding:28px 0;color:var(--steel);font-size:.85rem}
 
   @media (max-width:760px){
-    .project{grid-template-columns:1fr}
     .bar nav a.opt{display:none}
   }
 </style>
@@ -146,51 +147,50 @@
   <section id="projects">
     <div class="wrap">
       <h2><span lang="en">Projects</span><span lang="es">Proyectos</span></h2>
-      <p class="lede">
-        <span lang="en">Two games I'm building end to end. I write the gameplay code myself and keep improving these two rather than starting new ones.</span>
-        <span lang="es">Dos juegos que estoy construyendo de principio a fin. Escribo yo el código de gameplay y prefiero mejorar estos dos antes que empezar otros nuevos.</span>
-      </p>
 
-      <article class="project">
-        <div class="media">
-          <!-- Replace with: <img src="media/horror-chase.gif" alt="The stalker enemy chasing the player down a corridor"> -->
-          <span lang="en">GIF: stalker chase</span><span lang="es">GIF: persecución del Ángel</span>
-        </div>
-        <div>
+      <article class="feature">
+        <header class="feature-head">
           <span class="status live"><span lang="en">In development</span><span lang="es">En desarrollo</span></span>
-          <h3><span lang="en">Horror game</span><span lang="es">Juego de terror</span></h3>
-          <p>
-            <span lang="en">A first-person horror game in Unreal Engine 5. Each enemy hunts the player in a different way, so the player has to read the space instead of just running.</span>
-            <span lang="es">Un juego de terror en primera persona en Unreal Engine 5. Cada enemigo caza al jugador de una forma distinta, así que hay que leer el escenario en vez de solo correr.</span>
+          <h3><span lang="en">First-person horror game</span><span lang="es">Juego de terror en primera persona</span></h3>
+          <p class="feature-intro">
+            <span lang="en">A solo project in Unreal Engine 5.8, written in C++ with Blueprint children. You explore dark interiors with a flashlight while three enemies hunt you, each in its own way, so surviving means reading the space and choosing how to move through it instead of just running.</span>
+            <span lang="es">Un proyecto en solitario en Unreal Engine 5.8, escrito en C++ con hijos en Blueprint. Exploras interiores a oscuras con una linterna mientras tres enemigos te cazan, cada uno a su manera, así que sobrevivir depende de leer el escenario y decidir cómo moverte por él en vez de solo correr.</span>
           </p>
-          <ul>
-            <li><span lang="en">Stalker: an Angel-type enemy that follows the player relentlessly.</span><span lang="es">Ángel: un enemigo que persigue al jugador sin descanso.</span></li>
-            <li><span lang="en">Train: crosses the map along random routes and kills on contact.</span><span lang="es">Tren: cruza el mapa por rutas aleatorias y mata al contacto.</span></li>
-            <li><span lang="en">Listener: reacts to the noise the player makes.</span><span lang="es">Oyente: reacciona al ruido que hace el jugador.</span></li>
-            <li><span lang="en">Refactoring all three into one <code>EnemyBase</code> class driven by shared Data Assets, so sounds and tuning live in one place.</span><span lang="es">Refactorizando los tres a una clase <code>EnemyBase</code> con Data Assets compartidos, para ajustar sonidos y parámetros desde un solo sitio.</span></li>
-            <li><span lang="en">Version control with Perforce on a self-hosted server.</span><span lang="es">Control de versiones con Perforce en un servidor propio.</span></li>
-          </ul>
           <p class="stack">Unreal Engine 5.8 · C++ · Blueprints · Data Assets · Perforce</p>
-        </div>
-      </article>
+        </header>
 
-      <article class="project">
-        <div class="media planned">
-          <span lang="en">Coming in 2027</span><span lang="es">Llega en 2027</span>
+        <div class="enemies">
+          <figure>
+            <video src="media/horror-angel.mp4" poster="media/horror-angel.jpg" autoplay muted loop playsinline preload="metadata"
+              aria-label="Gameplay: the Angel appears in a doorway of a dark cabin, lit by the player's flashlight"></video>
+            <figcaption>
+              <h4><span lang="en">The Angel</span><span lang="es">El Ángel</span></h4>
+              <p><span lang="en">A pursuer that never stops coming for you. It turns the cabin into a chase: every doorway you light with the flashlight might be where it shows up.</span><span lang="es">Un perseguidor que nunca deja de ir a por ti. Convierte la cabaña en una persecución: cualquier puerta que iluminas con la linterna puede ser donde aparezca.</span></p>
+            </figcaption>
+          </figure>
+          <figure>
+            <video src="media/horror-listener.mp4" poster="media/horror-listener.jpg" autoplay muted loop playsinline preload="metadata"
+              aria-label="Gameplay: the player throws a bottle in a basement to distract the Listener"></video>
+            <figcaption>
+              <h4><span lang="en">The Listener</span><span lang="es">El Oyente</span></h4>
+              <p><span lang="en">It hunts by sound, so noise is both the danger and the tool: the player can throw objects like this bottle to make noise somewhere else and pull it away.</span><span lang="es">Caza por el sonido, así que el ruido es a la vez el peligro y la herramienta: el jugador puede lanzar objetos como esta botella para hacer ruido en otro sitio y alejarlo.</span></p>
+            </figcaption>
+          </figure>
         </div>
-        <div>
-          <span class="status"><span lang="en">Planned</span><span lang="es">Planificado</span></span>
-          <h3><span lang="en">Co-op shop game</span><span lang="es">Juego cooperativo de tienda</span></h3>
-          <p>
-            <span lang="en">A small multiplayer game about running a shop with friends, built on a listen server with server-authoritative replication.</span>
-            <span lang="es">Un juego multijugador pequeño sobre llevar una tienda con amigos, con listen server y replicación con autoridad del servidor.</span>
-          </p>
-          <ul>
-            <li><span lang="en">Shelves with slots configured through Data Assets.</span><span lang="es">Estanterías con huecos configurables mediante Data Assets.</span></li>
-            <li><span lang="en">Rules for which item types fit each shelf.</span><span lang="es">Reglas sobre qué tipos de objeto caben en cada estante.</span></li>
-            <li><span lang="en">Placement preview before putting an item down.</span><span lang="es">Vista previa de colocación antes de dejar un objeto.</span></li>
-          </ul>
-          <p class="stack">Unreal Engine 5 · C++ · Replication · RPCs</p>
+
+        <div class="feature-body">
+          <div>
+            <h4><span lang="en">The Train</span><span lang="es">El Tren</span></h4>
+            <p><span lang="en">The third enemy is a hazard rather than a hunter: it crosses the map along randomised routes and kills on contact, so the same corridor is never safe twice.</span><span lang="es">El tercer enemigo es más un peligro que un cazador: cruza el mapa por rutas aleatorias y mata al contacto, así que el mismo pasillo nunca es seguro dos veces.</span></p>
+          </div>
+          <div>
+            <h4><span lang="en">How it's built</span><span lang="es">Cómo está hecho</span></h4>
+            <ul>
+              <li><span lang="en">Gameplay code written in C++, with Blueprint children for tuning and content.</span><span lang="es">Código de gameplay en C++, con hijos en Blueprint para ajustes y contenido.</span></li>
+              <li><span lang="en">Refactoring all three enemies into one <code>EnemyBase</code> class driven by shared Data Assets, so things like audio are tuned from a single place.</span><span lang="es">Refactorizando los tres enemigos a una clase <code>EnemyBase</code> con Data Assets compartidos, para ajustar cosas como el audio desde un único sitio.</span></li>
+              <li><span lang="en">Version control with Perforce on a self-hosted server.</span><span lang="es">Control de versiones con Perforce en un servidor propio.</span></li>
+            </ul>
+          </div>
         </div>
       </article>
     </div>
