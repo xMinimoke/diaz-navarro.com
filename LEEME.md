@@ -1,4 +1,4 @@
-# Web de rodrigo-dev.com
+# Web de rodrigo-diaz.dev
 
 ## Qué hay aquí
 - `index.html`: la web completa (inglés/español con el botón ES/EN).
@@ -14,9 +14,9 @@
 5. Revisa los textos de los proyectos y la sección "Progress".
 
 ## Publicarla gratis con GitHub Pages
-1. Crea un repositorio público en GitHub (p. ej. `rodrigo-dev.com`) y sube estos archivos.
+1. Crea un repositorio público en GitHub (p. ej. `rodrigo-diaz.dev`) y sube estos archivos.
 2. En el repo: Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
-3. En Custom domain escribe `rodrigo-dev.com` y guarda.
+3. En Custom domain escribe `rodrigo-diaz.dev` y guarda.
 4. En el panel DNS de tu registrador de dominio AÑADE (no borres nada):
    - 4 registros **A** para `@`:
      185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153
