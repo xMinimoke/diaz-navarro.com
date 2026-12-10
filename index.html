@@ -93,6 +93,7 @@
   .built{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     border-top:1px solid #36414E;border-left:1px solid #36414E}
   .built li{padding:18px 20px;border-right:1px solid #36414E;border-bottom:1px solid #36414E;color:var(--steel);font-size:.95rem;line-height:1.45}
+  .built li:last-child:nth-child(3n+2){grid-column:span 2}
   .built strong{display:block;color:var(--bone);font-size:1.02rem;margin-bottom:4px}
 
   @media (max-width:860px){
@@ -100,6 +101,7 @@
     .chips{justify-content:flex-start}
     .built{grid-template-columns:1fr 1fr}
   }
+  @media (max-width:860px){.built li:last-child:nth-child(3n+2){grid-column:auto}}
   @media (max-width:520px){.built{grid-template-columns:1fr}}
 
   /* skills: a plain two-column list, not cards */
@@ -216,7 +218,6 @@
           <li><strong><span lang="en">Difficulty scaling</span><span lang="es">Dificultad progresiva</span></strong><span lang="en">Enemies get faster and closer as the mission advances</span><span lang="es">Los enemigos se vuelven más rápidos y cercanos según avanza la misión</span></li>
           <li><strong><span lang="en">Save system</span><span lang="es">Sistema de guardado</span></strong><span lang="en">Checkpoints and per-level object state, tested with a QA checklist</span><span lang="es">Checkpoints y estado de objetos por nivel, probado con checklist de QA</span></li>
           <li><strong><span lang="en">Player toolkit</span><span lang="es">Mecánicas del jugador</span></strong><span lang="en">Flashlight battery, hiding, throwing, keys and doors</span><span lang="es">Batería de linterna, escondites, lanzar objetos, llaves y puertas</span></li>
-          <li><strong><span lang="en">Retro PSX look</span><span lang="es">Aspecto retro PSX</span></strong><span lang="en">Toggled at runtime from the settings menu</span><span lang="es">Se activa en tiempo real desde el menú de ajustes</span></li>
         </ul>
       </article>
     </div>
