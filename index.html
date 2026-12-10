@@ -74,17 +74,77 @@
   .feature-head{max-width:var(--measure);margin-bottom:40px}
   .feature-head h3{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:.4em}
   .feature-intro{font-size:1.15rem}
-  .enemies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin:0 0 48px}
-  .enemies figure{margin:0}
-  .enemies video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:4px;background:#000}
-  .enemies figcaption{padding-top:16px}
-  .feature h4{font-size:1.25rem;font-stretch:110%;margin:0 0 .35em;color:var(--accent)}
-  .feature-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,4vw,56px)}
-  .feature-body p{margin:0}
-  .feature ul{padding-left:1.1em;margin:0}
-  .feature li{margin:.35em 0}
-  .feature li::marker{color:var(--accent)}
-  @media (max-width:760px){.enemies,.feature-body{grid-template-columns:1fr}}
+  .feature h4{font-size:1.25rem;font-stretch:110%;margin:0 0 .4em}
+
+  /* enemy tabs */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid #36414E;margin-bottom:28px}
+  .tabs button{font:inherit;font-stretch:115%;font-weight:700;font-size:clamp(1.05rem,2vw,1.35rem);background:none;border:0;
+    color:var(--steel);padding:12px 18px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .tabs button:hover{color:var(--bone)}
+  .tabs button[aria-selected="true"]{color:var(--bone);border-bottom-color:var(--accent)}
+  .enemy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-bottom:72px}
+  .enemy[hidden]{display:none}
+  .enemy video{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:4px;background:#000}
+  .enemy-lede{font-size:clamp(1.3rem,2.4vw,1.7rem);font-stretch:112%;font-weight:600;line-height:1.25;margin-bottom:.8em}
+  .steps{list-style:none;padding:0;margin:0 0 28px;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:0 0 16px 44px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:2px;background:#36414E}
+  .steps strong{display:block;font-weight:600}
+
+  /* angel tuner */
+  .tuner{background:var(--slate-2);border-radius:4px;padding:20px 22px}
+  .tuner label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+  .tuner output{color:var(--accent);font-variant-numeric:tabular-nums}
+  .tuner input[type=range]{width:100%;accent-color:var(--accent);margin:0 0 16px}
+  .meters{margin:0;display:grid;gap:12px}
+  .meters dt{font-size:.9rem;color:var(--steel);margin-bottom:4px}
+  .meters dd{margin:0;display:flex;align-items:center;gap:12px}
+  .meter{flex:1;height:8px;background:#1A2028;border-radius:4px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .15s}
+  .meters b{min-width:6.5ch;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .tuner-note{font-size:.85rem;color:var(--steel);margin:14px 0 0}
+
+  /* listener state machine */
+  .fsm{display:flex;flex-direction:column;align-items:flex-start;margin:24px 0 16px}
+  .state{font:inherit;font-weight:600;padding:10px 16px;border-radius:999px;border:2px solid #4A5666;background:none;color:var(--bone);cursor:pointer}
+  .state:hover{border-color:var(--accent)}
+  .state[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--slate)}
+  .edge{position:relative;font-size:.85rem;color:var(--steel);padding:10px 0 10px 40px;margin-left:24px;border-left:2px solid #4A5666}
+  .edge::after{content:"";position:absolute;left:-7px;bottom:-2px;border:6px solid transparent;border-top:7px solid #4A5666;border-bottom:0}
+  .state-desc{background:var(--slate-2);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 4px 4px 0}
+  .state-desc p{margin:0}
+
+  /* architecture */
+  .arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;
+    padding:40px 0;border-top:1px solid #36414E}
+  .arch h4{color:var(--accent)}
+  .tree{display:flex;flex-direction:column;align-items:center;gap:22px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+  .node{position:relative;padding:10px 16px;border:1px solid #4A5666;border-radius:4px;background:var(--slate-2);text-align:center}
+  .node small{color:var(--steel);font-style:italic;margin-left:4px}
+  .node .uses{display:block;font-size:.75rem;color:var(--steel);margin-top:4px}
+  .node.engine{color:var(--steel);background:none;border-style:dashed}
+  .node.base{border-color:var(--accent);border-width:2px}
+  .tree > .node:not(:first-child)::before,.kids .node::before{content:"";position:absolute;top:-23px;left:50%;height:22px;width:2px;background:#4A5666}
+  .kids{display:flex;gap:20px;position:relative;width:min(100%,420px)}
+  .kids .node{flex:1 1 0}
+  .kids::before{content:"";position:absolute;top:-23px;left:25%;right:25%;height:2px;background:#4A5666}
+
+  /* other systems */
+  .systems{border-top:1px solid #36414E}
+  .systems details{border-bottom:1px solid #36414E}
+  .systems summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-stretch:110%;font-size:1.15rem;
+    display:flex;justify-content:space-between;align-items:center}
+  .systems summary::-webkit-details-marker{display:none}
+  .systems summary::after{content:"+";color:var(--accent);font-size:1.5rem;font-weight:400;line-height:1}
+  .systems details[open] summary::after{content:"−"}
+  .systems summary:hover{color:var(--accent)}
+  .systems details p{max-width:var(--measure);margin:0 0 20px;color:var(--bone)}
+
+  @media (max-width:860px){.enemy,.arch{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+
   /* skills: a plain two-column list, not cards */
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 56px;max-width:960px}
   .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--accent)}
@@ -154,56 +214,116 @@
           <span class="status live"><span lang="en">In development</span><span lang="es">En desarrollo</span></span>
           <h3><span lang="en">First-person horror game</span><span lang="es">Juego de terror en primera persona</span></h3>
           <p class="feature-intro">
-            <span lang="en">A solo project in Unreal Engine 5.8, with the gameplay written in C++ and Blueprint children on top. You explore dark interiors with a flashlight that runs on batteries, collect keys and mission items, hide, and keep moving while three very different enemies hunt you. It has a retro PSX look that can be switched on and off from the settings.</span>
-            <span lang="es">Un proyecto en solitario en Unreal Engine 5.8, con el gameplay escrito en C++ y hijos en Blueprint por encima. Exploras interiores a oscuras con una linterna que gasta pilas, recoges llaves y objetos de misión, te escondes y sigues avanzando mientras tres enemigos muy distintos te cazan. Tiene un aspecto retro estilo PSX que se puede activar y desactivar desde los ajustes.</span>
+            <span lang="en">A solo project in Unreal Engine 5.8, with the gameplay written in C++ and Blueprint children on top. You explore dark interiors with a flashlight that runs on batteries, collect keys and mission items, hide, and keep moving while very different enemies hunt you. It has a retro PSX look that can be switched on and off from the settings.</span>
+            <span lang="es">Un proyecto en solitario en Unreal Engine 5.8, con el gameplay escrito en C++ y hijos en Blueprint por encima. Exploras interiores a oscuras con una linterna que gasta pilas, recoges llaves y objetos de misión, te escondes y sigues avanzando mientras enemigos muy distintos te cazan. Tiene un aspecto retro estilo PSX que se puede activar y desactivar desde los ajustes.</span>
           </p>
           <p class="stack">Unreal Engine 5.8 · C++ · Blueprints · StateTree · AI Perception · Data Assets · Gameplay Tags · MVVM · Perforce</p>
         </header>
 
-        <div class="enemies">
-          <figure>
-            <video src="media/horror-angel.mp4" poster="media/horror-angel.jpg" autoplay muted loop playsinline preload="metadata"
-              aria-label="Gameplay: the Angel appears in a doorway of a dark cabin, lit by the player's flashlight"></video>
-            <figcaption>
-              <h4><span lang="en">The Angel</span><span lang="es">El Ángel</span></h4>
-              <p><span lang="en">It only moves while you're not looking at it. Every frame it checks whether it's inside the camera's view cone, within range and in clear line of sight. Each time you look away it counts, and after enough counts it teleports to a NavMesh point near you that you can't see. As the mission progresses it walks faster, needs fewer looks away to teleport and reappears closer.</span><span lang="es">Solo se mueve mientras no lo miras. En cada frame comprueba si está dentro del cono de visión de la cámara, a distancia y con línea de visión despejada. Cada vez que apartas la vista cuenta, y tras suficientes veces se teletransporta a un punto del NavMesh cerca de ti que no puedes ver. A medida que avanza la misión camina más rápido, necesita menos despistes para teletransportarse y reaparece más cerca.</span></p>
-            </figcaption>
-          </figure>
-          <figure>
-            <video src="media/horror-listener.mp4" poster="media/horror-listener.jpg" autoplay muted loop playsinline preload="metadata"
-              aria-label="Gameplay: the player throws a bottle in a basement to distract the Listener"></video>
-            <figcaption>
-              <h4><span lang="en">The Listener</span><span lang="es">El Oyente</span></h4>
-              <p><span lang="en">Blind, so it hunts only by sound through AI Perception hearing. A StateTree moves it between passive patrol, warned (it goes to investigate the last noise) and aggressive (it chases you). Your own noise is the danger, but you can also throw objects like this bottle to make noise somewhere else and pull it away.</span><span lang="es">Es ciego, así que caza solo por el sonido mediante la percepción de oído de AI Perception. Un StateTree lo pasa de patrulla pasiva a alerta (va a investigar el último ruido) y a agresivo (te persigue). Tu propio ruido es el peligro, pero también puedes lanzar objetos como esta botella para hacer ruido en otro sitio y alejarlo.</span></p>
-            </figcaption>
-          </figure>
+        <div class="tabs" role="tablist" aria-label="Enemies">
+          <button role="tab" id="tab-angel" aria-controls="panel-angel" aria-selected="true"><span lang="en">The Angel</span><span lang="es">El Ángel</span></button>
+          <button role="tab" id="tab-listener" aria-controls="panel-listener" aria-selected="false" tabindex="-1"><span lang="en">The Listener</span><span lang="es">El Oyente</span></button>
         </div>
 
-        <div class="feature-body">
-          <div>
-            <h4><span lang="en">The Train and other hazards</span><span lang="es">El Tren y otros peligros</span></h4>
-            <p><span lang="en">The third enemy is a hazard rather than a hunter: it crosses the map along randomised routes and kills on contact, so the same corridor is never safe twice. Timed spike platforms add another layer of danger.</span><span lang="es">El tercer enemigo es más un peligro que un cazador: cruza el mapa por rutas aleatorias y mata al contacto, así que el mismo pasillo nunca es seguro dos veces. Las plataformas de pinchos temporizadas añaden otro tipo de peligro.</span></p>
+        <!-- ANGEL -->
+        <div class="enemy" role="tabpanel" id="panel-angel" aria-labelledby="tab-angel">
+          <video src="media/horror-angel.mp4" poster="media/horror-angel.jpg" autoplay muted loop playsinline preload="metadata"
+            aria-label="Gameplay: the Angel appears in a doorway of a dark cabin, lit by the player's flashlight"></video>
+          <div class="enemy-info">
+            <p class="enemy-lede"><span lang="en">It only moves while you're not looking at it.</span><span lang="es">Solo se mueve mientras no lo miras.</span></p>
+            <ol class="steps">
+              <li><strong><span lang="en">You look at it</span><span lang="es">Lo miras</span></strong>
+                <span lang="en">Every frame it checks the camera's 120° view cone, the distance and a line-of-sight trace. If all pass, it freezes.</span>
+                <span lang="es">En cada frame comprueba el cono de visión de 120° de la cámara, la distancia y un trazado de línea de visión. Si todo se cumple, se congela.</span></li>
+              <li><strong><span lang="en">You look away</span><span lang="es">Apartas la vista</span></strong>
+                <span lang="en">It walks toward you and the look-away counter goes up, with a cooldown so a quick flick doesn't count twice.</span>
+                <span lang="es">Camina hacia ti y el contador de despistes sube, con un tiempo de espera para que un vistazo rápido no cuente dos veces.</span></li>
+              <li><strong><span lang="en">The counter hits the limit</span><span lang="es">El contador llega al límite</span></strong>
+                <span lang="en">It teleports to a NavMesh point around you that you can't see.</span>
+                <span lang="es">Se teletransporta a un punto del NavMesh a tu alrededor que no puedes ver.</span></li>
+            </ol>
+
+            <div class="tuner">
+              <label for="progress">
+                <span lang="en">Mission progress</span><span lang="es">Progreso de la misión</span>
+                <output id="progress-out">0%</output>
+              </label>
+              <input type="range" id="progress" min="0" max="100" value="0" step="1">
+              <dl class="meters">
+                <div><dt><span lang="en">Walk speed</span><span lang="es">Velocidad</span></dt>
+                  <dd><span class="meter"><i id="m-speed"></i></span><b id="v-speed"></b></dd></div>
+                <div><dt><span lang="en">Look-aways to teleport</span><span lang="es">Despistes para teletransportarse</span></dt>
+                  <dd><span class="meter"><i id="m-looks"></i></span><b id="v-looks"></b></dd></div>
+                <div><dt><span lang="en">Max reappear distance</span><span lang="es">Distancia máx. de reaparición</span></dt>
+                  <dd><span class="meter"><i id="m-dist"></i></span><b id="v-dist"></b></dd></div>
+              </dl>
+              <p class="tuner-note"><span lang="en">Drag the slider: these are the real ranges from its Data Asset, interpolated as the mission advances.</span><span lang="es">Mueve el slider: son los rangos reales de su Data Asset, interpolados según avanza la misión.</span></p>
+            </div>
           </div>
-          <div>
+        </div>
+
+        <!-- LISTENER -->
+        <div class="enemy" role="tabpanel" id="panel-listener" aria-labelledby="tab-listener" hidden>
+          <video src="media/horror-listener.mp4" poster="media/horror-listener.jpg" muted loop playsinline preload="none"
+            aria-label="Gameplay: the player throws a bottle in a basement to distract the Listener"></video>
+          <div class="enemy-info">
+            <p class="enemy-lede"><span lang="en">Blind. It hunts only by sound.</span><span lang="es">Es ciego. Caza solo por el sonido.</span></p>
+            <p><span lang="en">AI Perception hearing (up to 30 m) sends a "noise heard" event to a StateTree. Your noise is the danger, but you can also throw objects, like this bottle, to pull it somewhere else. Hiding makes you disappear for it completely.</span><span lang="es">La percepción de oído de AI Perception (hasta 30 m) manda un evento de "ruido oído" a un StateTree. Tu ruido es el peligro, pero también puedes lanzar objetos, como esta botella, para llevarlo a otro sitio. Si te escondes, desapareces para él por completo.</span></p>
+
+            <div class="fsm" role="group" aria-label="StateTree">
+              <button class="state" data-state="passive" aria-pressed="true"><span lang="en">Passive</span><span lang="es">Pasivo</span></button>
+              <span class="edge"><span lang="en">hears a noise</span><span lang="es">oye un ruido</span></span>
+              <button class="state" data-state="warned" aria-pressed="false"><span lang="en">Warned</span><span lang="es">Alerta</span></button>
+              <span class="edge"><span lang="en">you're within 4 m</span><span lang="es">estás a menos de 4 m</span></span>
+              <button class="state" data-state="aggressive" aria-pressed="false"><span lang="en">Aggressive</span><span lang="es">Agresivo</span></button>
+            </div>
+            <div class="state-desc" aria-live="polite">
+              <p data-for="passive"><span lang="en">Patrols random reachable points within 5 m of where it started.</span><span lang="es">Patrulla puntos alcanzables al azar a menos de 5 m de donde empezó.</span></p>
+              <p data-for="warned" hidden><span lang="en">Walks to the last noise it heard and searches random reachable points within 5 m of it.</span><span lang="es">Va al último ruido que oyó y busca en puntos alcanzables al azar a menos de 5 m de él.</span></p>
+              <p data-for="aggressive" hidden><span lang="en">Runs after you. It gives up if you get more than 8 m away or hide.</span><span lang="es">Corre a por ti. Se rinde si te alejas más de 8 m o te escondes.</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHITECTURE -->
+        <div class="arch">
+          <div class="arch-text">
             <h4><span lang="en">Enemy architecture</span><span lang="es">Arquitectura de enemigos</span></h4>
-            <p><span lang="en">Every enemy inherits from an abstract <code>EnemyBase</code> character that handles damage, attack range, speeds and voice. Tuning lives in read-only Data Assets shared by each enemy type, and voices are chosen by Gameplay Tag (idle, warned, aggressive) through a reusable voice component.</span><span lang="es">Todos los enemigos heredan de un personaje abstracto <code>EnemyBase</code> que gestiona daño, rango de ataque, velocidades y voz. Los ajustes están en Data Assets de solo lectura compartidos por cada tipo de enemigo, y las voces se eligen por Gameplay Tag (reposo, alerta, agresivo) con un componente de voz reutilizable.</span></p>
+            <p><span lang="en">The Angel and the Listener inherit from an abstract <code>EnemyBase</code> character that handles damage, attack range, speeds and voice. Tuning lives in read-only Data Assets shared by each enemy type, and voices are picked by Gameplay Tag through a voice component that knows nothing about enemies, so it can be reused.</span><span lang="es">El Ángel y el Oyente heredan de un personaje abstracto <code>EnemyBase</code> que gestiona daño, rango de ataque, velocidades y voz. Los ajustes están en Data Assets de solo lectura compartidos por cada tipo de enemigo, y las voces se eligen por Gameplay Tag con un componente de voz que no sabe nada de enemigos, así que se puede reutilizar.</span></p>
           </div>
-          <div>
-            <h4><span lang="en">Player systems</span><span lang="es">Sistemas del jugador</span></h4>
-            <p><span lang="en">Built as separate components: flashlight with battery drain, health, interaction, hiding spots and a grabber to pick up and throw objects. Around them: keys and locked doors that update the NavMesh when opened, a fuse box, notes, healing kits and battery packs, with a HUD driven by an MVVM view model.</span><span lang="es">Hechos como componentes separados: linterna con consumo de batería, vida, interacción, escondites y un grabber para coger y lanzar objetos. Alrededor: llaves y puertas cerradas que actualizan el NavMesh al abrirse, una caja de fusibles, notas, botiquines y pilas, con un HUD que funciona con un view model MVVM.</span></p>
+          <div class="tree" aria-hidden="true">
+            <div class="node engine">ACharacter</div>
+            <div class="node base">EnemyBase <small>abstract</small>
+              <span class="uses">EnemyData · VoiceComponent</span></div>
+            <div class="kids">
+              <div class="node">Angel <span class="uses">AngelData</span></div>
+              <div class="node">Listener <span class="uses">StateTree · AI Perception</span></div>
+            </div>
           </div>
-          <div>
-            <h4><span lang="en">Save system and checkpoints</span><span lang="es">Guardado y checkpoints</span></h4>
+        </div>
+
+        <!-- OTHER SYSTEMS -->
+        <div class="systems">
+          <details open>
+            <summary><span lang="en">The Train and other hazards</span><span lang="es">El Tren y otros peligros</span></summary>
+            <p><span lang="en">The Train is a hazard rather than a hunter: it crosses the map along randomised routes and kills on contact, so the same corridor is never safe twice. Timed spike platforms add another kind of danger.</span><span lang="es">El Tren es más un peligro que un cazador: cruza el mapa por rutas aleatorias y mata al contacto, así que el mismo pasillo nunca es seguro dos veces. Las plataformas de pinchos temporizadas añaden otro tipo de peligro.</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Player systems</span><span lang="es">Sistemas del jugador</span></summary>
+            <p><span lang="en">Separate components for the flashlight with battery drain, health, interaction, hiding spots and a grabber to pick up and throw objects. Around them: keys and locked doors that update the NavMesh when opened, a fuse box, notes, healing kits and battery packs, with a HUD driven by an MVVM view model.</span><span lang="es">Componentes separados para la linterna con consumo de batería, la vida, la interacción, los escondites y un grabber para coger y lanzar objetos. Alrededor: llaves y puertas cerradas que actualizan el NavMesh al abrirse, una caja de fusibles, notas, botiquines y pilas, con un HUD que funciona con un view model MVVM.</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Save system and checkpoints</span><span lang="es">Guardado y checkpoints</span></summary>
             <p><span lang="en">A save subsystem in the GameInstance stores health, battery, keys, collected items and every object picked up, opened or thrown, by per-level ID. Checkpoints write to disk, and dying always goes back to the last saved state, never to half-collected progress. I test it against my own QA checklist before every build I share.</span><span lang="es">Un subsistema de guardado en el GameInstance almacena vida, batería, llaves, objetos recogidos y cada objeto cogido, abierto o lanzado, con un ID por nivel. Los checkpoints escriben a disco, y al morir siempre vuelves al último estado guardado, nunca a un progreso a medias. Lo pruebo con mi propia checklist de QA antes de cada build que comparto.</span></p>
-          </div>
-          <div>
-            <h4><span lang="en">PSX look</span><span lang="es">Aspecto PSX</span></h4>
+          </details>
+          <details>
+            <summary><span lang="en">PSX look</span><span lang="es">Aspecto PSX</span></summary>
             <p><span lang="en">A world subsystem switches the retro look at runtime: it spawns its own post-process volume, adjusts anti-aliasing and fog, and exposes pixel size and exposure as sliders. The choice is saved in the user settings and the defaults live in Project Settings.</span><span lang="es">Un world subsystem cambia el aspecto retro en tiempo de ejecución: crea su propio volumen de postproceso, ajusta el antialiasing y la niebla, y expone el tamaño de píxel y la exposición como sliders. La elección se guarda en los ajustes del usuario y los valores por defecto están en Project Settings.</span></p>
-          </div>
-          <div>
-            <h4><span lang="en">Workflow</span><span lang="es">Forma de trabajar</span></h4>
+          </details>
+          <details>
+            <summary><span lang="en">Workflow</span><span lang="es">Forma de trabajar</span></summary>
             <p><span lang="en">Version control with Perforce on a self-hosted server set up with my mentor, JetBrains Rider as IDE, and gameplay code kept in C++ with Blueprints for content and tuning.</span><span lang="es">Control de versiones con Perforce en un servidor propio configurado con mi mentor, JetBrains Rider como IDE, y el código de gameplay en C++ con Blueprints para contenido y ajustes.</span></p>
-          </div>
+          </details>
         </div>
       </article>
     </div>
@@ -322,6 +442,53 @@
     btn.addEventListener('click',function(){set(root.lang==='en'?'es':'en')});
   })();
 
+  // Enemy tabs
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+    function select(t){
+      tabs.forEach(function(x){
+        var on=x===t, panel=document.getElementById(x.getAttribute('aria-controls')), v=panel.querySelector('video');
+        x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; panel.hidden=!on;
+        if(v){ if(on){ v.play().catch(function(){}); } else { v.pause(); } }
+      });
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){select(t)});
+      t.addEventListener('keydown',function(e){
+        var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
+        var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); select(n);
+      });
+    });
+  })();
+
+  // Angel difficulty: ranges from DA_Angel, lerped by mission progress
+  (function(){
+    var r=document.getElementById('progress'); if(!r) return;
+    function lerp(a,b,t){return a+(b-a)*t}
+    function upd(){
+      var t=r.value/100;
+      var speed=lerp(250,450,t), looks=Math.round(lerp(5,2,t)), dist=lerp(2000,800,t);
+      document.getElementById('progress-out').textContent=r.value+'%';
+      document.getElementById('v-speed').textContent=(speed/100).toFixed(1)+' m/s';
+      document.getElementById('v-looks').textContent=looks;
+      document.getElementById('v-dist').textContent=(dist/100).toFixed(0)+' m';
+      document.getElementById('m-speed').style.width=(speed/450*100)+'%';
+      document.getElementById('m-looks').style.width=(looks/5*100)+'%';
+      document.getElementById('m-dist').style.width=(dist/2000*100)+'%';
+    }
+    r.addEventListener('input',upd); upd();
+  })();
+
+  // Listener StateTree states
+  (function(){
+    var btns=[].slice.call(document.querySelectorAll('.fsm .state'));
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+        [].forEach.call(document.querySelectorAll('.state-desc [data-for]'),function(p){p.hidden=p.dataset.for!==b.dataset.state});
+      });
+    });
+  })();
 </script>
 </body>
 </html>
