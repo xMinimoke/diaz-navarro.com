@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rodrigo Díaz Navarro · Unreal Engine gameplay programmer</title>
 <meta name="description" content="Portfolio of Rodrigo Díaz Navarro, junior gameplay programmer working in Unreal Engine 5 and C++.">
+<meta name="theme-color" content="#1C232C">
+<link rel="canonical" href="https://rodrigo-diaz.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rodrigo-diaz.dev/">
+<meta property="og:title" content="Rodrigo Díaz Navarro · Unreal Engine gameplay programmer">
+<meta property="og:description" content="Junior gameplay programmer building game systems in Unreal Engine 5 with C++. Open to remote roles across Europe.">
+<meta property="og:image" content="https://rodrigo-diaz.dev/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
@@ -45,7 +54,7 @@
     font-size:.85rem;padding:4px 10px;border-radius:3px;cursor:pointer}
   .lang:hover{border-color:var(--sodium)}
 
-  .hero{position:relative;min-height:min(80vh,700px);display:flex;align-items:flex-end;
+  .hero{position:relative;min-height:min(72vh,640px);display:flex;align-items:flex-end;
     overflow:hidden;padding:120px 0 clamp(48px,8vh,96px)}
   .hero .wrap{position:relative;z-index:2;width:100%}
   .hero h1{font-size:clamp(2.6rem,8.5vw,7rem);font-weight:800;letter-spacing:-.01em;max-width:11ch}
@@ -78,7 +87,7 @@
 
   .tabs{display:flex;gap:4px;border-bottom:1px solid #36414E;margin-bottom:28px}
   .tabs button{font:inherit;font-stretch:115%;font-weight:700;font-size:clamp(1.05rem,2vw,1.35rem);background:none;border:0;
-    color:var(--steel);padding:12px 18px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+    color:var(--steel);padding:12px 18px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
   .tabs button:hover{color:var(--bone)}
   .tabs button[aria-selected="true"]{color:var(--bone);border-bottom-color:var(--accent)}
   .enemy{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:56px}
@@ -89,6 +98,7 @@
   .facts li{padding:12px 0 12px 22px;border-top:1px solid #36414E;position:relative}
   .facts li::before{content:"";position:absolute;left:0;top:1.15em;width:8px;height:8px;background:var(--accent);border-radius:2px}
   @media (max-width:860px){.enemy{grid-template-columns:1fr}}
+  @media (max-width:520px){.tabs{overflow-x:auto}.tabs button{font-size:1rem;padding:10px 12px 12px}}
   .built-title{font-size:1.15rem;font-stretch:110%;margin:0 0 16px}
   .built{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
   .built li{grid-column:span 2;position:relative;background:var(--slate-2);border-radius:6px;padding:22px 22px 24px;
@@ -114,7 +124,6 @@
   .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--accent)}
   .skills p{color:var(--bone);margin:0}
 
-    background:var(--slate);border:2px solid var(--steel)}
 
   .cv-group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding:32px 0;border-top:1px solid #2E3A4E;max-width:960px}
   .cv-group > h3{font-size:1rem;font-stretch:110%;color:var(--accent);margin:0;padding-top:.25em}
@@ -131,10 +140,11 @@
   .contact{background:var(--slate-2)}
   .contact p{max-width:var(--measure)}
   .contact .big{font-size:clamp(1.4rem,3.6vw,2.4rem);font-stretch:115%;font-weight:600;margin:.6em 0 1em;word-break:break-word}
-  .links{display:flex;flex-wrap:wrap;gap:24px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
   footer{padding:28px 0;color:var(--steel);font-size:.85rem}
 
   @media (max-width:760px){
+    .hero{min-height:0;padding-top:140px}
     .bar nav a.opt{display:none}
   }
 </style>
@@ -147,6 +157,7 @@
     <nav aria-label="Main">
       <a href="#projects"><span lang="en">Projects</span><span lang="es">Proyectos</span></a>
       <a class="opt" href="#skills"><span lang="en">Skills</span><span lang="es">Habilidades</span></a>
+      <a class="opt" href="#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
       <button class="lang" id="lang" type="button" aria-label="Cambiar a español / Switch to English">ES</button>
     </nav>
@@ -351,8 +362,8 @@
       </p>
       <div class="links">
         <!-- <a href="https://www.linkedin.com/in/TU-USUARIO">LinkedIn</a> -->
-        <a lang="en" href="cv-rodrigo-diaz-navarro.pdf">CV (PDF)</a>
-        <a lang="es" href="cv-rodrigo-diaz-navarro-es.pdf">CV (PDF)</a>
+        <a class="btn ghost" lang="en" href="cv-rodrigo-diaz-navarro.pdf">Download CV (PDF)</a>
+        <a class="btn ghost" lang="es" href="cv-rodrigo-diaz-navarro-es.pdf">Descargar CV (PDF)</a>
       </div>
     </div>
   </section>
