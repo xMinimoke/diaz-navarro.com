@@ -14,10 +14,9 @@
     --slate-2:#252E39;    /* raised surfaces */
     --sodium:#E8A33D;     /* flashlight / sodium lamp */
     --bone:#E7E1D4;       /* text */
-    --steel:#8A97A6;      /* secondary text, plan lines */
+    --steel:#8A97A6;      /* secondary text */
     --rust:#B5523B;       /* enemy path only */
     --measure:68ch;
-    --x:70%; --y:45%;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -46,14 +45,8 @@
     font-size:.85rem;padding:4px 10px;border-radius:3px;cursor:pointer}
   .lang:hover{border-color:var(--sodium)}
 
-  /* hero: a level plan you can only see under the flashlight */
-  .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;
+  .hero{position:relative;min-height:min(80vh,700px);display:flex;align-items:flex-end;
     overflow:hidden;padding:120px 0 clamp(48px,8vh,96px)}
-  .plan{position:absolute;inset:0;width:100%;height:100%;
-    -webkit-mask-image:radial-gradient(circle 260px at var(--x) var(--y),#000 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.06) 100%);
-            mask-image:radial-gradient(circle 260px at var(--x) var(--y),#000 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.06) 100%)}
-  .glow{position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(circle 300px at var(--x) var(--y),rgba(232,163,61,.13),transparent 70%)}
   .hero .wrap{position:relative;z-index:2;width:100%}
   .hero h1{font-size:clamp(2.6rem,8.5vw,7rem);font-weight:800;letter-spacing:-.01em;max-width:11ch}
   .hero .role{font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--steel);margin:1.2rem 0 0;max-width:40ch;font-stretch:100%}
@@ -64,7 +57,6 @@
   .btn.primary:hover{background:var(--bone);color:var(--slate)}
   .btn.ghost{border:1px solid var(--steel);color:var(--bone)}
   .btn.ghost:hover{border-color:var(--sodium);color:var(--sodium)}
-  .hint{position:absolute;right:clamp(20px,5vw,48px);bottom:24px;z-index:2;font-size:.8rem;color:var(--steel)}
 
   section{padding:clamp(64px,10vw,120px) 0}
   section > .wrap > h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.4em}
@@ -99,6 +91,9 @@
   .log li:first-child::before{background:var(--sodium);border-color:var(--sodium)}
   .log time{display:block;color:var(--steel);font-size:.9rem}
 
+  .jobs{display:grid;gap:40px;max-width:var(--measure)}
+  .jobs h3{font-size:1.3rem;font-stretch:110%;margin-bottom:.2em}
+  .jobs .when{color:var(--steel);font-size:.95rem;margin-bottom:.6em}
   .contact{background:var(--slate-2)}
   .contact p{max-width:var(--measure)}
   .contact .big{font-size:clamp(1.4rem,3.6vw,2.4rem);font-stretch:115%;font-weight:600;margin:.6em 0 1em;word-break:break-word}
@@ -108,7 +103,6 @@
   @media (max-width:760px){
     .project{grid-template-columns:1fr}
     .bar nav a.opt{display:none}
-    .hint{display:none}
   }
 </style>
 </head>
@@ -128,37 +122,6 @@
 
 <main id="top">
   <div class="hero" id="hero">
-    <!-- Top-down level plan: rooms, doors and an enemy patrol route -->
-    <svg class="plan" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" fill="none" stroke="#8A97A6" stroke-opacity=".18" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect width="1200" height="800" fill="url(#grid)"/>
-      <g fill="none" stroke="#8A97A6" stroke-width="4" stroke-linecap="square">
-        <path d="M480 80H760V280H700M640 280H480V80"/>
-        <path d="M760 160H1120V520H960M900 520H760V320"/>
-        <path d="M760 280V320"/>
-        <path d="M480 280V440H560M620 440H760"/>
-        <path d="M200 360H480V640H360M300 640H200V360"/>
-        <path d="M760 520V720H1040V560"/>
-        <path d="M480 520V720H760"/>
-      </g>
-      <g fill="#8A97A6" fill-opacity=".5" font-family="Archivo, sans-serif" font-size="15">
-        <text x="500" y="110">STORAGE</text>
-        <text x="780" y="190">PLATFORM</text>
-        <text x="220" y="390">OFFICE</text>
-        <text x="780" y="550">BOILER ROOM</text>
-      </g>
-      <path d="M600 200C640 340 860 300 940 400S1000 640 880 640 560 600 400 520" fill="none"
-            stroke="#B5523B" stroke-width="3" stroke-dasharray="10 9"/>
-      <g stroke="#E8A33D" stroke-width="3" fill="none">
-        <circle cx="330" cy="520" r="10"/><path d="M330 520l70-30"/>
-      </g>
-    </svg>
-    <div class="glow" aria-hidden="true"></div>
-
     <div class="wrap">
       <h1>Rodrigo Díaz Navarro</h1>
       <p class="role">
@@ -171,7 +134,6 @@
         <a class="btn ghost" lang="es" href="cv-rodrigo-diaz-navarro-es.pdf">Descargar CV</a>
       </div>
     </div>
-    <p class="hint" aria-hidden="true"><span lang="en">Move the cursor to light the map</span><span lang="es">Mueve el cursor para iluminar el mapa</span></p>
   </div>
 
   <section id="projects">
@@ -199,8 +161,9 @@
             <li><span lang="en">Train: crosses the map along random routes and kills on contact.</span><span lang="es">Tren: cruza el mapa por rutas aleatorias y mata al contacto.</span></li>
             <li><span lang="en">Listener: reacts to the noise the player makes.</span><span lang="es">Oyente: reacciona al ruido que hace el jugador.</span></li>
             <li><span lang="en">Refactoring all three into one <code>EnemyBase</code> class driven by shared Data Assets, so sounds and tuning live in one place.</span><span lang="es">Refactorizando los tres a una clase <code>EnemyBase</code> con Data Assets compartidos, para ajustar sonidos y parámetros desde un solo sitio.</span></li>
+            <li><span lang="en">Version control with Perforce on a self-hosted server.</span><span lang="es">Control de versiones con Perforce en un servidor propio.</span></li>
           </ul>
-          <p class="stack">Unreal Engine 5 · C++ · Blueprints · Data Assets · AI</p>
+          <p class="stack">Unreal Engine 5.8 · C++ · Blueprints · Data Assets · Perforce</p>
         </div>
       </article>
 
@@ -230,13 +193,13 @@
     <div class="wrap">
       <h2><span lang="en">What I work with</span><span lang="es">Con qué trabajo</span></h2>
       <p class="lede">
-        <span lang="en">Self-taught through structured courses (GameDev.tv, Udemy) and, mostly, through building my own games.</span>
-        <span lang="es">Autodidacta con cursos estructurados (GameDev.tv, Udemy) y, sobre todo, construyendo mis propios juegos.</span>
+        <span lang="en">Self-taught through GameDev.tv courses on Unreal C++, multiplayer and Enhanced Input, and mostly through building my own games with guidance from an industry mentor.</span>
+        <span lang="es">Autodidacta con cursos de GameDev.tv de C++ en Unreal, multijugador y Enhanced Input, y sobre todo construyendo mis propios juegos con la orientación de un mentor de la industria.</span>
       </p>
       <div class="skills">
         <div>
           <h3>Unreal Engine 5</h3>
-          <p><span lang="en">C++ gameplay classes with Blueprint children, Data Assets, UMG with C++ base widgets, dynamic multicast delegates.</span><span lang="es">Clases de gameplay en C++ con hijos en Blueprint, Data Assets, UMG con widgets base en C++, delegados multicast dinámicos.</span></p>
+          <p><span lang="en">C++ gameplay classes with Blueprint children, Data Assets, UMG with C++ base widgets, dynamic multicast delegates, Enhanced Input.</span><span lang="es">Clases de gameplay en C++ con hijos en Blueprint, Data Assets, UMG con widgets base en C++, delegados multicast dinámicos, Enhanced Input.</span></p>
         </div>
         <div>
           <h3><span lang="en">Networking</span><span lang="es">Multijugador</span></h3>
@@ -244,12 +207,40 @@
         </div>
         <div>
           <h3>C++</h3>
-          <p><span lang="en">Modern C++ and the STL, plus classic problems like pathfinding on a 2D grid.</span><span lang="es">C++ moderno y la STL, y problemas clásicos como búsqueda de caminos en una cuadrícula 2D.</span></p>
+          <p><span lang="en">Modern C++ and the STL. Ongoing algorithms and data-structures practice.</span><span lang="es">C++ moderno y la STL. Práctica continua de algoritmos y estructuras de datos.</span></p>
+        </div>
+        <div>
+          <h3><span lang="en">Tools</span><span lang="es">Herramientas</span></h3>
+          <p>JetBrains Rider, Perforce, Git (Fork).</p>
         </div>
         <div>
           <h3>Godot 4</h3>
           <p><span lang="en">GDScript prototypes and small 2D games, including an arcade minigame collection built for an exhibition stand.</span><span lang="es">Prototipos en GDScript y juegos 2D pequeños, como una colección de minijuegos arcade para un stand.</span></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
+      <div class="jobs">
+        <article>
+          <h3><span lang="en">Airman, Spanish Air and Space Force</span><span lang="es">Soldado, Ejército del Aire y del Espacio</span></h3>
+          <p class="when"><span lang="en">15th Wing (Ala 15), Zaragoza. May 2023 to May 2026</span><span lang="es">Ala 15, Zaragoza. Mayo 2023 a mayo 2026</span></p>
+          <p><span lang="en">Aircrew flight equipment technician for fighter pilots: maintenance, custody and repair of their flight gear, and alert shifts with every piece of equipment inspected and ready. Four-month deployment to Lithuania with the NATO Baltic Air Policing mission (2025–2026).</span><span lang="es">Equipo de Personal de Vuelo: mantenimiento, custodia y reparación del equipo de los pilotos de caza, y turnos de alarma con todo el equipo revisado y listo. Despliegue de cuatro meses en Lituania con la misión OTAN de Policía Aérea del Báltico (2025–2026).</span></p>
+          <p class="when"><span lang="en">NATO Baltic Air Policing Mission Medal, NATO Non-Article 5 Medal, Badge of Merit for Peacekeeping Operations.</span><span lang="es">NATO Baltic Air Policing Mission Medal, NATO Non-Article 5 Medal y Badge of Merit for Peacekeeping Operations.</span></p>
+        </article>
+        <article>
+          <h3><span lang="en">Computer repair technician</span><span lang="es">Técnico de reparación de equipos</span></h3>
+          <p class="when"><span lang="en">Family-owned IT store, Almería. Summers and holidays</span><span lang="es">Tienda de informática familiar, Almería. Veranos y festivos</span></p>
+          <p><span lang="en">Diagnosed and repaired desktop PCs and laptops, dealing directly with customers.</span><span lang="es">Diagnóstico y reparación de ordenadores de sobremesa y portátiles, con atención directa al cliente.</span></p>
+        </article>
+        <article>
+          <h3><span lang="en">BSc in Economics</span><span lang="es">Grado en Economía</span></h3>
+          <p class="when"><span lang="en">University of Almería. 2020</span><span lang="es">Universidad de Almería. 2020</span></p>
+          <p><span lang="en">Spanish native, fluent English (Cambridge Business English B2).</span><span lang="es">Español nativo e inglés fluido (Cambridge Business English B2).</span></p>
+        </article>
       </div>
     </div>
   </section>
@@ -306,16 +297,6 @@
     btn.addEventListener('click',function(){set(root.lang==='en'?'es':'en')});
   })();
 
-  // Flashlight follows the pointer over the hero
-  (function(){
-    var hero=document.getElementById('hero');
-    if(!window.matchMedia('(hover:hover)').matches) return;
-    hero.addEventListener('pointermove',function(e){
-      var r=hero.getBoundingClientRect();
-      hero.style.setProperty('--x',(e.clientX-r.left)+'px');
-      hero.style.setProperty('--y',(e.clientY-r.top)+'px');
-    });
-  })();
 </script>
 </body>
 </html>
