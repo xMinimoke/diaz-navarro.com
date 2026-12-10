@@ -62,7 +62,6 @@
   #projects{--accent:#E8A33D;--bg:#1C232C}
   #skills{--accent:#63B8AB;--bg:#14302E}
   #experience{--accent:#8AAEE0;--bg:#182540}
-  #log{--accent:#E8A33D;--bg:#1C232C}
   section > .wrap > h2::before{content:"";display:block;width:48px;height:4px;background:var(--accent,var(--sodium));margin-bottom:.6em;border-radius:2px}
   section > .wrap > h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.4em}
   .lede{color:var(--steel);max-width:var(--measure);margin-bottom:3rem}
@@ -88,10 +87,6 @@
   .skills h3{font-size:1.15rem;font-stretch:110%;margin-bottom:.5em;color:var(--accent)}
   .skills p{color:var(--bone);margin:0}
 
-  /* progress log: a real timeline */
-  .log{list-style:none;padding:0;margin:0;max-width:var(--measure);border-left:2px solid #36414E}
-  .log li{position:relative;padding:0 0 28px 28px}
-  .log li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;
     background:var(--slate);border:2px solid var(--steel)}
   .log li:first-child::before{background:var(--accent);border-color:var(--accent)}
   .log time{display:block;color:var(--steel);font-size:.9rem}
@@ -286,24 +281,6 @@
           </ul>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="log">
-    <div class="wrap">
-      <h2><span lang="en">Progress</span><span lang="es">Progreso</span></h2>
-      <p class="lede"><span lang="en">What I've been working on, newest first.</span><span lang="es">En qué he estado trabajando, lo más reciente primero.</span></p>
-      <ol class="log">
-        <li><time datetime="2026-12">Dec 2026</time>
-          <span lang="en">Launched this site. Fixing bugs in the horror game and moving its enemies to a shared base class.</span>
-          <span lang="es">Publicada esta web. Arreglando bugs del juego de terror y pasando sus enemigos a una clase base común.</span></li>
-        <li><time datetime="2026-11">Nov 2026</time>
-          <span lang="en">Started applying for junior Unreal programmer roles.</span>
-          <span lang="es">Empiezo a buscar puestos de programador junior de Unreal.</span></li>
-        <li><time datetime="2026">2026</time>
-          <span lang="en">Worked through UE5 networking: roles, RPCs and replication.</span>
-          <span lang="es">Estudio de multijugador en UE5: roles, RPCs y replicación.</span></li>
-      </ol>
     </div>
   </section>
 
